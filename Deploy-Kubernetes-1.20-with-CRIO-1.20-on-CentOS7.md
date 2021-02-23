@@ -1,6 +1,7 @@
 **OS: CentOS7 with SELinux disabled**  
 **Kubernetes: 1.20.4**  
 **CRI-O: 1.20**  
+**IMPORTANT: CRI-O major and minor version should be same as Kubernetes**
 
 # Deploy CRI-O
 ```

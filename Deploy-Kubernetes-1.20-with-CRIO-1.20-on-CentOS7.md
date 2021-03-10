@@ -35,6 +35,8 @@ sudo systemctl --now enable crio
 sudo systemctl start crio
 ```
 
+Если планируется использовать реджистри без SSL, нужно добавить этот хост в insecure_registry в /etc/crio/crio.conf 
+
 # Deploy Kubernetes bins
 ```
 cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo

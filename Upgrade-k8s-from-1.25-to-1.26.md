@@ -1,14 +1,13 @@
 ### Update containerd to 1.7.0 (debian)
 ```
-apt install psmisc -y
-wget https://github.com/containerd/containerd/releases/download/v1.7.0/containerd-1.7.0-linux-amd64.tar.gz
-tar xvf containerd-1.7.0-linux-amd64.tar.gz
-systemctl stop kubelet
-systemctl stop containerd
-killall -9 containerd-shim-runc-v1
+apt install psmisc -y && \
+wget https://github.com/containerd/containerd/releases/download/v1.7.0/containerd-1.7.0-linux-amd64.tar.gz && \
+tar xvf containerd-1.7.0-linux-amd64.tar.gz && \
+systemctl stop kubelet && \
+systemctl stop containerd && \
+killall -9 containerd-shim-runc-v1 && \
 cp ./bin/* /usr/bin/
 ```
-
 /etc/containerd/config.toml
 ```
 version = 2
@@ -44,8 +43,8 @@ systemctl start containerd
 
 ### Update kubelet
 ```
-wget https://dl.k8s.io/v1.26.2/kubernetes-server-linux-amd64.tar.gz
-tar -zxvf kubernetes-server-linux-amd64.tar.gz
+wget https://dl.k8s.io/v1.26.2/kubernetes-server-linux-amd64.tar.gz && \
+tar -zxvf kubernetes-server-linux-amd64.tar.gz && \
 cp ./kubernetes/server/bin/kubelet /usr/bin/kubelet
 ```
 

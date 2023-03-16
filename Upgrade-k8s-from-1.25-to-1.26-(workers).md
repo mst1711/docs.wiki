@@ -45,7 +45,8 @@ systemctl start containerd
 ```
 wget https://dl.k8s.io/v1.26.2/kubernetes-server-linux-amd64.tar.gz && \
 tar -zxvf kubernetes-server-linux-amd64.tar.gz && \
-cp ./kubernetes/server/bin/kubelet /usr/bin/kubelet
+cp ./kubernetes/server/bin/kubelet /usr/bin/kubelet && \
+systemctl start kubelet
 ```
 
 ### Cleaning up

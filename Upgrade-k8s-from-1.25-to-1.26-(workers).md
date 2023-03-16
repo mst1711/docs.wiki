@@ -38,7 +38,8 @@ version = 2
 ```
 Starting up containerd
 ```
-systemctl start containerd
+systemctl start containerd && \
+ps ax | grep containerd
 ```
 
 ### Update kubelet
@@ -46,7 +47,8 @@ systemctl start containerd
 wget https://dl.k8s.io/v1.26.2/kubernetes-server-linux-amd64.tar.gz && \
 tar -zxvf kubernetes-server-linux-amd64.tar.gz && \
 cp ./kubernetes/server/bin/kubelet /usr/bin/kubelet && \
-systemctl start kubelet
+systemctl start kubelet && \
+ps ax | grep kubelet
 ```
 
 ### Cleaning up

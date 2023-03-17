@@ -27,11 +27,11 @@ version = 2
       conf_dir = "/etc/cni/net.d"
 
     [plugins."io.containerd.grpc.v1.cri".registry]
-      config_path = "/etc/containerd/conf.d"
-
-    #[plugins."io.containerd.grpc.v1.cri".registry.configs."reg.betmaster.co".tls]
-      #cert_file = "/etc/containerd/conf.d/reg.betmaster.co/client.cert"
-      #key_file = "/etc/containerd/conf.d/reg.betmaster.co/client.key"
+      #config_path = "/etc/containerd/conf.d"
+      [plugins."io.containerd.grpc.v1.cri".registry.configs]
+        [plugins."io.containerd.grpc.v1.cri".registry.configs."reg.betmaster.co".tls]
+          cert_file = "/etc/containerd/conf.d/reg.betmaster.co/client.cert"
+          key_file = "/etc/containerd/conf.d/reg.betmaster.co/client.key"
 
   [plugins."io.containerd.internal.v1.opt"]
     path = "/var/lib/containerd/opt"

@@ -4,7 +4,7 @@
 **IMPORTANT: CRI-O major and minor version should be same as Kubernetes versions**
 
 # Deploy CRI-O
-```
+```bash
 cat <<EOF | sudo tee /etc/modules-load.d/crio.conf  
 overlay  
 br_netfilter  

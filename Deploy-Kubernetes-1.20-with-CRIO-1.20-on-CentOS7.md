@@ -38,7 +38,7 @@ sudo systemctl start crio
 Если планируется использовать реджистри без SSL, нужно добавить этот хост в insecure_registry в /etc/crio/crio.conf 
 
 # Deploy Kubernetes bins
-```
+```bash
 cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
 name=Kubernetes
@@ -79,7 +79,7 @@ backend kubernetes-backend
     server kmaster3 [node_ip]:6443 check fall 3 rise 2
 ```
 Execute on first master node
-```
+```bash
 kubeadm init --control-plane-endpoint="lb.domain.name:6443" --upload-certs --apiserver-advertise-address=[current_node_ip] --pod-network-cidr=192.168.0.0/16
 ```
 And after execute kubeadm join ... on other nodes with --apiserver-advertise-address=[current_node_ip] on each node
@@ -90,13 +90,13 @@ And after execute kubeadm join ... on other nodes with --apiserver-advertise-add
 > kubectl taint nodes --all node-role.kubernetes.io/master-  
 
 # Deploy calico network
-```
+```bash
 kubectl --kubeconfig=/etc/kubernetes/admin.conf create -f https://docs.projectcalico.org/v3.17/manifests/calico.yaml
 ```
 
 # Deploy metrics server
 Create metrics-server.yaml with content, i appended --kubelet-insecure-tls arg in container running
-```
+```yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -286,9 +286,12 @@ spec:
   versionPriority: 100
 ```
 
+```bash
+kubectl apply -y metrics-server.yaml
+kubectl top nodes
 ```
-# kubectl apply -y metrics-server.yaml
-# kubectl top nodes
+You should see result:
+```
 NAME      CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%
 kuber01   182m         2%     1437Mi          4%
 kuber02   168m         2%     1568Mi          4%
@@ -298,7 +301,7 @@ kuber03   220m         2%     1656Mi          5%
 # Deploy ingress controller
 I got standart manifest and make some changes  
 https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v0.44.0/deploy/static/provider/baremetal/deploy.yaml
-```
+```yaml
 ports:
   - name: http
     port: 80
